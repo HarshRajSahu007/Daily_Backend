@@ -1,0 +1,19 @@
+from __future__ import annotations
+from dataclasses import dataclass
+
+@dataclass(frozen = True)
+class Link:
+    code: str
+    long_url: str
+    owner_id: str
+    created_at: str
+    custom: bool
+    expired_at: float | None = None
+#    deleted: bool = False
+
+class ShortenerError(Exception):...
+class InvalidInputError(ShortenerError):...
+class PermissionDeniedError(ShortenerError):...
+class NotFoundError(ShortenerError):...
+class AliastakenError(ShortenerError):...
+class ExpiredError(ShortenerError):...
